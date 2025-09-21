@@ -1,0 +1,78 @@
+<section class="city-hero">
+  <div class="hero-content">
+    <h2>Добро пожаловать в {{ cityName }}!</h2>
+    <p class="founded">Основан в {{ foundationYear }} году</p>
+    <p class="population">Население: {{ population | number }} человек</p>
+    <p class="date">Сегодня: {{ currentDate | date:'fullDate' }}</p>
+  </div>
+</section>
+
+<section class="search-section">
+  <div class="container">
+    <input
+      type="text"
+      [(ngModel)]="searchText"
+      placeholder="Поиск достопримечательностей..."
+      class="search-input"
+    >
+    <p *ngIf="searchText" class="search-results">
+      Найдено: {{ filteredLandmarks.length }} результатов
+    </p>
+  </div>
+</section>
+
+<section class="landmarks-section">
+  <div class="container">
+    <h3>Достопримечательности Великого Новгорода</h3>
+
+    <div *ngIf="filteredLandmarks.length === 0" class="no-results">
+      <p>Ничего не найдено по запросу "{{ searchText }}"</p>
+    </div>
+
+    <div class="landmarks-grid">
+      <div
+        *ngFor="let landmark of filteredLandmarks; let i = index"
+        class="landmark-card"
+        [class.favorite]="landmark.isFavorite"
+        [ngClass]="{'ancient': landmark.year < 1800, 'modern': landmark.year >= 1800}"
+      >
+        <div class="card-header">
+          <h4>{{ landmark.name | uppercase }}</h4>
+          <span
+            class="favorite-icon"
+            (click)="toggleFavorite(landmark)"
+            [class.active]="landmark.isFavorite"
+          >
+            ★
+          </span>
+        </div>
+
+        <p class="description">{{ landmark.description }}</p>
+        <p class="year">Год основания: {{ landmark.year }}</p>
+        <p class="age">Возраст: {{ currentDate.getFullYear() - landmark.year }} лет</p>
+
+        <div class="card-actions">
+          <button
+            class="btn btn-primary"
+            (click)="toggleFavorite(landmark)"
+          >
+            {{ landmark.isFavorite ? 'Убрать из избранного' : 'В избранное' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="city-info">
+  <div class="container">
+    <h3>Информация о городе</h3>
+    <p>{{ cityInfo }}</p>
+
+    <div *ngFor="let landmark of landmarks; even as isEven">
+      <div [ngStyle]="{'background-color': isEven ? '#f8f9fa' : '#ffffff', 'padding': '10px'}">
+        {{ landmark.name }} - {{ landmark.year }} год
+      </div>
+    </div>
+  </div>
+</section>
